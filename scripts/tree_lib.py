@@ -31,6 +31,7 @@ TREE_MAT_KEYS = [
     "cedar_foliage",       # 3: Tall dark conifer canopy (Sugi/Hinoki)
     "sakura_foliage",      # 4: Mountain cherry (blossom+bronze leaves in spring s=3)
     "shadow_pad",          # 5: Soft radial grounding shade pad under crown
+    "ginkgo_foliage",      # 6: Ancient Ginkgo (green summer -> brilliant gold autumn s=1)
 ]
 TREE_MAT_IDX = {k: i for i, k in enumerate(TREE_MAT_KEYS)}
 
@@ -40,6 +41,7 @@ KIND_TO_MAT_KEY = {
     "deciduous": "broadleaf_foliage",
     "cedar": "cedar_foliage",
     "sakura": "sakura_foliage",
+    "ginkgo": "ginkgo_foliage",
 }
 
 
@@ -438,6 +440,35 @@ def create_tree_materials():
         mats["shadow_pad"][s] = _make_shadow_pad_mat(
             f"TreeLib_Shadow_S{s}", snow=snow,
         )
+
+        # Ancient Ginkgo: lush green summer (s=0), vivid golden yellow autumn (s=1)
+        if s == 0:
+            mats["ginkgo_foliage"][s] = _make_foliage_mat(
+                "TreeLib_Ginkgo_S0", "foliage_broadleaf_cluster.png",
+                tint=(0.20, 0.44, 0.13), alt_tint=(0.28, 0.52, 0.16),
+            )
+        elif s == 1:
+            mats["ginkgo_foliage"][s] = _make_foliage_mat(
+                "TreeLib_Ginkgo_S1", "foliage_broadleaf_cluster.png",
+                tint=(0.82, 0.60, 0.07), alt_tint=(0.96, 0.78, 0.14),
+            )
+        elif s == 2:
+            mats["ginkgo_foliage"][s] = _make_foliage_mat(
+                "TreeLib_Ginkgo_S2", "foliage_broadleaf_cluster.png",
+                tint=(0.34, 0.25, 0.14), alt_tint=(0.40, 0.30, 0.18),
+                winter_thin=0.60,
+            )
+        elif s == 3:
+            mats["ginkgo_foliage"][s] = _make_foliage_mat(
+                "TreeLib_Ginkgo_S3", "foliage_broadleaf_cluster.png",
+                tint=(0.30, 0.54, 0.16), alt_tint=(0.40, 0.62, 0.20),
+            )
+        else:
+            mats["ginkgo_foliage"][s] = _make_foliage_mat(
+                "TreeLib_Ginkgo_S4", "foliage_broadleaf_cluster.png",
+                tint=(0.28, 0.22, 0.15), winter_thin=0.38,
+                snow=True, snow_threshold=0.54, cov=0.92,
+            )
     return mats
 
 
@@ -716,6 +747,57 @@ def _build_cedar_geometry(bm, uv_layer, vert_meta, tx, ty, tz, scale, rng):
                       c_sz, c_sz, mat_leaf, rng, flat_mode=False, z_bias=0.35)
 
 
+def _build_ginkgo_geometry(bm, uv_layer, vert_meta, tx, ty, tz, scale, rng):
+    """Build towering ancient Ginkgo (O-icho) with gnarled trunk, 6 upright limbs & dense billboard tufts."""
+    mat_leaf = TREE_MAT_IDX["ginkgo_foliage"]
+    lean_x = rng.uniform(-0.018, 0.018) * scale
+    lean_y = rng.uniform(-0.018, 0.018) * scale
+    fork_pt = (tx + lean_x, ty + lean_y, tz + 0.19 * scale)
+
+    _add_branch_tube(
+        bm, uv_layer, vert_meta,
+        [(tx, ty, tz), (tx + lean_x * 0.4, ty + lean_y * 0.4, tz + 0.095 * scale), fork_pt],
+        [0.048 * scale, 0.036 * scale, 0.028 * scale],
+        segments=7, mat_idx=TREE_MAT_IDX["trunk"],
+    )
+
+    b_ang0 = rng.uniform(0.0, 2.0 * math.pi)
+    lobes = [(fork_pt[0], fork_pt[1], tz + 0.43 * scale, 0.145 * scale)]  # high central dome leader
+    for bi in range(6):
+        ang = b_ang0 + bi * (math.pi / 3.0) + rng.uniform(-0.22, 0.22)
+        reach = rng.uniform(0.105, 0.145) * scale
+        lz = tz + rng.uniform(0.28, 0.38) * scale
+        lobe_c = (fork_pt[0] + reach * math.cos(ang), fork_pt[1] + reach * math.sin(ang), lz)
+        lobes.append((*lobe_c, rng.uniform(0.105, 0.130) * scale))
+
+        mid_pt = (fork_pt[0] + 0.52 * reach * math.cos(ang), fork_pt[1] + 0.52 * reach * math.sin(ang), tz + 0.24 * scale)
+        _add_branch_tube(bm, uv_layer, vert_meta, [fork_pt, mid_pt, lobe_c],
+                         [0.020 * scale, 0.014 * scale, 0.008 * scale],
+                         segments=5, mat_idx=TREE_MAT_IDX["trunk"])
+        tw_ang = ang + rng.choice([-0.45, 0.45])
+        tw_end = (lobe_c[0] + 0.055 * scale * math.cos(tw_ang), lobe_c[1] + 0.055 * scale * math.sin(tw_ang), lz + 0.065 * scale)
+        _add_branch_tube(bm, uv_layer, vert_meta, [mid_pt, tw_end],
+                         [0.010 * scale, 0.005 * scale], segments=4, mat_idx=TREE_MAT_IDX["trunk"])
+
+    _add_branch_tube(bm, uv_layer, vert_meta, [fork_pt, (fork_pt[0], fork_pt[1], tz + 0.42 * scale)],
+                     [0.018 * scale, 0.007 * scale], segments=5, mat_idx=TREE_MAT_IDX["trunk"])
+
+    crown_c = (fork_pt[0], fork_pt[1], tz + 0.34 * scale)
+    z0_c, z1_c = tz + 0.19 * scale, tz + 0.56 * scale
+
+    for li, (lx, ly, lz, lrad) in enumerate(lobes):
+        n_tufts = 12 if li == 0 else 10
+        for ti in range(n_tufts):
+            theta = rng.uniform(0.0, 2.0 * math.pi)
+            cos_p = rng.uniform(-0.70, 0.94)
+            sin_p = math.sqrt(max(0.0, 1.0 - cos_p * cos_p))
+            rr = rng.uniform(0.24, 0.96) * lrad
+            pt = (lx + rr * sin_p * math.cos(theta), ly + rr * sin_p * math.sin(theta), lz + rr * cos_p * 0.88)
+            c_sz = rng.uniform(0.120, 0.170) * scale
+            _add_tuft(bm, uv_layer, vert_meta, pt, (lx, ly, lz), crown_c, z0_c, z1_c,
+                      c_sz, c_sz, mat_leaf, rng, flat_mode=False, z_bias=0.34)
+
+
 # ==============================================================================
 # Public Tree Builder Entrypoint
 # ==============================================================================
@@ -724,7 +806,7 @@ def add_tree_object(col, tx, ty, tz=0.0, kind="pine", scale=1.0, seed=1,
     """
     Build a pak128 botanical tree object directly in world space with custom split
     normals, `Col` vertex attributes, and grounding pad.
-    `kind`: "pine", "broadleaf" ("deciduous"), "cedar", or "sakura".
+    `kind`: "pine", "broadleaf" ("deciduous"), "cedar", "sakura", or "ginkgo".
     """
     if tree_mats is None:
         tree_mats = create_tree_materials()
@@ -749,6 +831,9 @@ def add_tree_object(col, tx, ty, tz=0.0, kind="pine", scale=1.0, seed=1,
     elif k_norm == "sakura":
         _build_deciduous_geometry(bm, uv_layer, vert_meta, tx, ty, tz, scale, rng, TREE_MAT_IDX["sakura_foliage"])
         pad_r = 0.175 * scale
+    elif k_norm == "ginkgo":
+        _build_ginkgo_geometry(bm, uv_layer, vert_meta, tx, ty, tz, scale, rng)
+        pad_r = 0.20 * scale
     else:
         _build_deciduous_geometry(bm, uv_layer, vert_meta, tx, ty, tz, scale, rng, TREE_MAT_IDX["broadleaf_foliage"])
         pad_r = 0.175 * scale

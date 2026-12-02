@@ -1,0 +1,24 @@
+---
+name=Kamakura_Kido_Sekisho_Choose
+
+obj=roadsign
+copyright=JP Historical Project
+
+waytype=road
+free_route=1
+single_way=0
+is_signal=0
+min_speed=0
+offset_left=10
+cost=600
+maintenance=5
+intro_year=1185
+intro_month=1
+retire_year=1650
+retire_month=1
+icon=> kamakura_kido_sekisho_choose_icon.0.0
+cursor=kamakura_kido_sekisho_choose.0.0
+image[n][0]=kamakura_kido_sekisho_choose.0.0
+image[s][0]=kamakura_kido_sekisho_choose.0.1
+image[w][0]=kamakura_kido_sekisho_choose.0.2
+image[e][0]=kamakura_kido_sekisho_choose.0.3

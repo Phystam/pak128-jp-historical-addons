@@ -1,0 +1,28 @@
+%require '../../buildings.datt'
+
+---
+name=Kamakura_04_Rural_Hillside_House
+%include 'building'
+dims=1,1,4
+needs_ground=1
+BackImage[0][0][0][0][0][0]=kamakura_04_rural_hillside_house.0.0
+BackImage[0][0][0][0][0][1]=kamakura_04_rural_hillside_house.0.1
+BackImage[0][0][0][0][0][2]=kamakura_04_rural_hillside_house.0.2
+BackImage[0][0][0][0][0][3]=kamakura_04_rural_hillside_house.0.3
+BackImage[0][0][0][0][0][4]=kamakura_04_rural_hillside_house.0.4
+BackImage[1][0][0][0][0][0]=kamakura_04_rural_hillside_house.0.5
+BackImage[1][0][0][0][0][1]=kamakura_04_rural_hillside_house.0.6
+BackImage[1][0][0][0][0][2]=kamakura_04_rural_hillside_house.0.7
+BackImage[1][0][0][0][0][3]=kamakura_04_rural_hillside_house.0.8
+BackImage[1][0][0][0][0][4]=kamakura_04_rural_hillside_house.0.9
+BackImage[2][0][0][0][0][0]=kamakura_04_rural_hillside_house.0.10
+BackImage[2][0][0][0][0][1]=kamakura_04_rural_hillside_house.0.11
+BackImage[2][0][0][0][0][2]=kamakura_04_rural_hillside_house.0.12
+BackImage[2][0][0][0][0][3]=kamakura_04_rural_hillside_house.0.13
+BackImage[2][0][0][0][0][4]=kamakura_04_rural_hillside_house.0.14
+BackImage[3][0][0][0][0][0]=kamakura_04_rural_hillside_house.0.15
+BackImage[3][0][0][0][0][1]=kamakura_04_rural_hillside_house.0.16
+BackImage[3][0][0][0][0][2]=kamakura_04_rural_hillside_house.0.17
+BackImage[3][0][0][0][0][3]=kamakura_04_rural_hillside_house.0.18
+BackImage[3][0][0][0][0][4]=kamakura_04_rural_hillside_house.0.19
+---

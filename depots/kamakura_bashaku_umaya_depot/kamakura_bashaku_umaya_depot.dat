@@ -1,0 +1,29 @@
+---
+name=Kamakura_Bashaku_Umaya_Depot
+
+obj=building
+copyright=JP Historical Project
+
+type=depot
+waytype=road
+level=5
+intro_year=1185
+intro_month=1
+retire_year=1650
+retire_month=1
+
+cost=120000
+maintenance=48
+needs_ground=1
+dims=1,1,4
+needs_ground=1
+icon=> kamakura_bashaku_umaya_depot_icon.0.0
+cursor=kamakura_bashaku_umaya_depot.0.0
+BackImage[0][0][0][0][0][0]=kamakura_bashaku_umaya_depot.0.0
+BackImage[0][0][0][0][0][1]=kamakura_bashaku_umaya_depot.0.1
+BackImage[1][0][0][0][0][0]=kamakura_bashaku_umaya_depot.0.2
+BackImage[1][0][0][0][0][1]=kamakura_bashaku_umaya_depot.0.3
+BackImage[2][0][0][0][0][0]=kamakura_bashaku_umaya_depot.1.0
+BackImage[2][0][0][0][0][1]=kamakura_bashaku_umaya_depot.1.1
+BackImage[3][0][0][0][0][0]=kamakura_bashaku_umaya_depot.1.2
+BackImage[3][0][0][0][0][1]=kamakura_bashaku_umaya_depot.1.3

@@ -1,0 +1,79 @@
+%require '../pedestrians.datt'
+
+---
+name=Kamakura_Ped_Gokenin_Samurai
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.0.0,-26,-13
+image[w]=kamakura_pedestrians.0.1,26,-13
+image[sw]=kamakura_pedestrians.0.2,0,-13
+image[se]=kamakura_pedestrians.0.3,-26,0
+image[n]=kamakura_pedestrians.0.4,26,13
+image[e]=kamakura_pedestrians.0.5,-26,13
+image[ne]=kamakura_pedestrians.0.6,0,13
+image[nw]=kamakura_pedestrians.0.7,26,0
+---
+
+---
+name=Kamakura_Ped_Machiya_Merchant
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.1.0,-26,-13
+image[w]=kamakura_pedestrians.1.1,26,-13
+image[sw]=kamakura_pedestrians.1.2,0,-13
+image[se]=kamakura_pedestrians.1.3,-26,0
+image[n]=kamakura_pedestrians.1.4,26,13
+image[e]=kamakura_pedestrians.1.5,-26,13
+image[ne]=kamakura_pedestrians.1.6,0,13
+image[nw]=kamakura_pedestrians.1.7,26,0
+---
+
+---
+name=Kamakura_Ped_Townswoman
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.2.0,-26,-13
+image[w]=kamakura_pedestrians.2.1,26,-13
+image[sw]=kamakura_pedestrians.2.2,0,-13
+image[se]=kamakura_pedestrians.2.3,-26,0
+image[n]=kamakura_pedestrians.2.4,26,13
+image[e]=kamakura_pedestrians.2.5,-26,13
+image[ne]=kamakura_pedestrians.2.6,0,13
+image[nw]=kamakura_pedestrians.2.7,26,0
+---
+
+---
+name=Kamakura_Ped_Peasant
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.3.0,-26,-13
+image[w]=kamakura_pedestrians.3.1,26,-13
+image[sw]=kamakura_pedestrians.3.2,0,-13
+image[se]=kamakura_pedestrians.3.3,-26,0
+image[n]=kamakura_pedestrians.3.4,26,13
+image[e]=kamakura_pedestrians.3.5,-26,13
+image[ne]=kamakura_pedestrians.3.6,0,13
+image[nw]=kamakura_pedestrians.3.7,26,0
+---
+
+---
+name=Kamakura_Ped_Zen_Monk
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.4.0,-26,-13
+image[w]=kamakura_pedestrians.4.1,26,-13
+image[sw]=kamakura_pedestrians.4.2,0,-13
+image[se]=kamakura_pedestrians.4.3,-26,0
+image[n]=kamakura_pedestrians.4.4,26,13
+image[e]=kamakura_pedestrians.4.5,-26,13
+image[ne]=kamakura_pedestrians.4.6,0,13
+image[nw]=kamakura_pedestrians.4.7,26,0
+---
+
+---
+name=Kamakura_Ped_Biwa_Hoshi
+%include 'pedestrian'
+image[s]=kamakura_pedestrians.5.0,-26,-13
+image[w]=kamakura_pedestrians.5.1,26,-13
+image[sw]=kamakura_pedestrians.5.2,0,-13
+image[se]=kamakura_pedestrians.5.3,-26,0
+image[n]=kamakura_pedestrians.5.4,26,13
+image[e]=kamakura_pedestrians.5.5,-26,13
+image[ne]=kamakura_pedestrians.5.6,0,13
+image[nw]=kamakura_pedestrians.5.7,26,0
+---

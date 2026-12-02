@@ -37,30 +37,67 @@ jobs:
       - name: Verify build outputs
         shell: pwsh
         run: |
-          if (-not (Test-Path "build/JP_Historical_all.pak")) { throw "JP_Historical_all.pak not found" }
-          if (-not (Test-Path "build/text/ja.historical.tab")) { throw "ja.historical.tab not found" }
-          if (-not (Test-Path "build/text/en.tab")) { throw "en.tab not found" }
-          $paks = (Get-ChildItem "build_staging/*.pak").Count
-          Write-Host "Staging PAK count: $paks"
+          if (-not (Test-Path "build/JP_Historical_Goods.pak")) { throw "JP_Historical_Goods.pak not found" }
+          if (-not (Test-Path "build/JP_Historical_Ancient.pak")) { throw "JP_Historical_Ancient.pak not found" }
+          if (-not (Test-Path "build/text/ja.historical_goods.tab")) { throw "ja.historical_goods.tab not found" }
+          if (-not (Test-Path "build/text/en.historical_goods.tab")) { throw "en.historical_goods.tab not found" }
+          if (-not (Test-Path "build/text/ja.historical_ancient.tab")) { throw "ja.historical_ancient.tab not found" }
+          if (-not (Test-Path "build/text/en.historical_ancient.tab")) { throw "en.historical_ancient.tab not found" }
+          $ancientPaks = (Get-ChildItem "build_staging/ancient/*.pak").Count
+          $goodsPaks = (Get-ChildItem "build_staging/goods/*.pak").Count
+          Write-Host "Staging PAK count -> goods: $goodsPaks, ancient: $ancientPaks"
           Get-ChildItem -Recurse build | Select-Object FullName, Length
 
-      - name: Package release archive
+      - name: Package release archives
         id: pkg
         shell: pwsh
         run: |
           $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag_name }}" } else { "${{ github.ref_name }}" }
-          $stage = "release_stage"
-          New-Item -ItemType Directory -Force -Path "$stage/text" | Out-Null
-          Copy-Item "build/JP_Historical_all.pak" "$stage/"
-          Copy-Item "build/text/ja.historical.tab" "$stage/text/"
-          Copy-Item "build/text/en.tab" "$stage/text/"
-          if (Test-Path "LICENSE") { Copy-Item "LICENSE" "$stage/" }
-          if (Test-Path "README.md") { Copy-Item "README.md" "$stage/" }
+          $releaseFiles = @()
 
-          $zipName = "JP_Historical_addons_${tag}.zip"
-          Compress-Archive -Path "$stage/*" -DestinationPath $zipName -Force
+          # 1. Goods Pack (shared across all eras)
+          $stGoods = "release_stage_goods"
+          New-Item -ItemType Directory -Force -Path "$stGoods/text" | Out-Null
+          Copy-Item "build/JP_Historical_Goods.pak" "$stGoods/"
+          Copy-Item "build/text/ja.historical_goods.tab" "$stGoods/text/"
+          Copy-Item "build/text/en.historical_goods.tab" "$stGoods/text/"
+          if (Test-Path "LICENSE") { Copy-Item "LICENSE" "$stGoods/" }
+          if (Test-Path "README.md") { Copy-Item "README.md" "$stGoods/" }
+          $zipGoods = "JP_Historical_Goods_${tag}.zip"
+          Compress-Archive -Path "$stGoods/*" -DestinationPath $zipGoods -Force
+          $releaseFiles += $zipGoods
+          $releaseFiles += "build/JP_Historical_Goods.pak"
+
+          # 2. Ancient Pack (Yayoi - Heian)
+          $stAnc = "release_stage_ancient"
+          New-Item -ItemType Directory -Force -Path "$stAnc/text" | Out-Null
+          Copy-Item "build/JP_Historical_Ancient.pak" "$stAnc/"
+          Copy-Item "build/text/ja.historical_ancient.tab" "$stAnc/text/"
+          Copy-Item "build/text/en.historical_ancient.tab" "$stAnc/text/"
+          if (Test-Path "LICENSE") { Copy-Item "LICENSE" "$stAnc/" }
+          if (Test-Path "README.md") { Copy-Item "README.md" "$stAnc/" }
+          $zipAnc = "JP_Historical_Ancient_${tag}.zip"
+          Compress-Archive -Path "$stAnc/*" -DestinationPath $zipAnc -Force
+          $releaseFiles += $zipAnc
+          $releaseFiles += "build/JP_Historical_Ancient.pak"
+
+          # 3. Feudal Pack (Kamakura - Azuchi-Momoyama, when built)
+          if (Test-Path "build/JP_Historical_Feudal.pak") {
+            $stFeud = "release_stage_feudal"
+            New-Item -ItemType Directory -Force -Path "$stFeud/text" | Out-Null
+            Copy-Item "build/JP_Historical_Feudal.pak" "$stFeud/"
+            if (Test-Path "build/text/ja.historical_feudal.tab") { Copy-Item "build/text/ja.historical_feudal.tab" "$stFeud/text/" }
+            if (Test-Path "build/text/en.historical_feudal.tab") { Copy-Item "build/text/en.historical_feudal.tab" "$stFeud/text/" }
+            if (Test-Path "LICENSE") { Copy-Item "LICENSE" "$stFeud/" }
+            if (Test-Path "README.md") { Copy-Item "README.md" "$stFeud/" }
+            $zipFeud = "JP_Historical_Feudal_${tag}.zip"
+            Compress-Archive -Path "$stFeud/*" -DestinationPath $zipFeud -Force
+            $releaseFiles += $zipFeud
+            $releaseFiles += "build/JP_Historical_Feudal.pak"
+          }
+
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "zip=$zipName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "files=$($releaseFiles -join "`n")" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Create GitHub Pre-release
         uses: softprops/action-gh-release@v3
@@ -69,6 +106,4 @@ jobs:
           name: "JP Historical Addons ${{ steps.pkg.outputs.tag }}"
           prerelease: true
           generate_release_notes: true
-          files: |
-            ${{ steps.pkg.outputs.zip }}
-            build/JP_Historical_all.pak
+          files: ${{ steps.pkg.outputs.files }}

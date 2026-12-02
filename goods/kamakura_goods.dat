@@ -1,0 +1,57 @@
+# =========================================================================
+# Kamakura / Feudal Period Goods Definitions
+# - tea:                  Piece goods (catg=1)
+# - copper_ore:           Bulk goods  (catg=2) -> Cast Bronze Foundries
+# - copperware:           Piece goods (catg=1)
+# - vegetable_oil:        Piece goods (catg=1)
+# - fermented_seasoning:  Piece goods (catg=1)
+# =========================================================================
+obj=good
+name=tea
+copyright=JP Historical Project
+metric=t
+catg=1
+value=480
+speed_bonus=10
+weight_per_unit=100
+mapcolor=104
+---
+obj=good
+name=copper_ore
+copyright=JP Historical Project
+metric=t
+catg=2
+value=190
+speed_bonus=3
+weight_per_unit=120
+mapcolor=158
+---
+obj=good
+name=copperware
+copyright=JP Historical Project
+metric=t
+catg=1
+value=500
+speed_bonus=8
+weight_per_unit=100
+mapcolor=150
+---
+obj=good
+name=vegetable_oil
+copyright=JP Historical Project
+metric=t
+catg=1
+value=450
+speed_bonus=8
+weight_per_unit=100
+mapcolor=206
+---
+obj=good
+name=fermented_seasoning
+copyright=JP Historical Project
+metric=t
+catg=1
+value=430
+speed_bonus=8
+weight_per_unit=100
+mapcolor=122

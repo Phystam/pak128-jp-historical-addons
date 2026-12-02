@@ -1,0 +1,33 @@
+%require '../industries.datt'
+
+---
+name=Kamakura_Agehama_Saltworks
+%include 'industry'
+# Kamakura Agehama Terrace Saltworks (2x1 shore): wood_fuel -> salt
+dims=2,1,4
+level=5
+needs_ground=1
+inputgood[0]=wood_fuel
+inputcapacity[0]=220
+inputfactor[0]=90
+inputsupplier[0]=1
+outputgood[0]=salt
+outputcapacity[0]=220
+outputfactor[0]=100
+BackImage[0][0][0][0][0][0]=kamakura_agehama_saltworks.0.0
+BackImage[0][0][0][0][0][1]=kamakura_agehama_saltworks.0.1
+BackImage[0][0][1][0][0][0]=kamakura_agehama_saltworks.0.2
+BackImage[0][0][1][0][0][1]=kamakura_agehama_saltworks.0.3
+BackImage[1][0][0][0][0][0]=kamakura_agehama_saltworks.0.4
+BackImage[1][0][0][0][0][1]=kamakura_agehama_saltworks.0.5
+BackImage[1][1][0][0][0][0]=kamakura_agehama_saltworks.0.6
+BackImage[1][1][0][0][0][1]=kamakura_agehama_saltworks.0.7
+BackImage[2][0][0][0][0][0]=kamakura_agehama_saltworks.0.8
+BackImage[2][0][0][0][0][1]=kamakura_agehama_saltworks.0.9
+BackImage[2][0][1][0][0][0]=kamakura_agehama_saltworks.0.10
+BackImage[2][0][1][0][0][1]=kamakura_agehama_saltworks.0.11
+BackImage[3][0][0][0][0][0]=kamakura_agehama_saltworks.0.12
+BackImage[3][0][0][0][0][1]=kamakura_agehama_saltworks.0.13
+BackImage[3][1][0][0][0][0]=kamakura_agehama_saltworks.0.14
+BackImage[3][1][0][0][0][1]=kamakura_agehama_saltworks.0.15
+---

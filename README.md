@@ -175,17 +175,20 @@ ruby scripts/make.rb all
 # Google スプレッドシートとの同期のみ
 ruby scripts/make.rb sync
 
-# datt から dat と jatab を生成
+# datt から dat と jatab/entab を生成
 ruby scripts/make.rb makedat
 
-# dat から build_staging/ に個別 pak を生成
+# dat から build_staging/<pack>/ に個別 pak を生成
 ruby scripts/make.rb makeobj
 
-# build_staging/ の pak をマージして build/JP_Historical_all.pak を生成
+# build_staging/<pack>/ の pak をマージして 3 パックを生成
 ruby scripts/make.rb merge
 
-# build/text/ja.historical.tab および en.tab を生成
+# build/text/ja.historical_<pack>.tab および en.historical_<pack>.tab を生成
 ruby scripts/make.rb tab
+
+# 特定パックのみ高速ビルド (goods / ancient / feudal をカンマ区切りで指定可)
+ruby scripts/make.rb --pack=feudal makedat makeobj merge tab
 
 # 生成物 (dat, jatab, staging pak, build pak) のクリーンアップ
 ruby scripts/make.rb clean
@@ -193,13 +196,12 @@ ruby scripts/make.rb clean
 
 ---
 
-## 6. 生成される成果物・導入方法
+## 6. 生成される成果物・導入方法（3パック分離構成）
 
-- **統合 pak**: `build/JP_Historical_all.pak`
-  Simutrans の `addons/pak128` や `addons/pak128.japan` などにそのまま配置して利用できます。
-- **翻訳ファイル**: `build/text/ja.historical.tab`（および `build/text/en.tab`）
-  各アドオンの日本語・英語名称および基本貨物定義を結合した UTF-8（§ 付き）ファイルです。
-- **リリースアーカイブ導入**: GitHub Releases から `JP_Historical_addons_<version>.zip` をダウンロードした場合、`JP_Historical_all.pak` および `text/` フォルダを Simutrans の `addons/pak128/`（または `pak128.japan/`）直下へ展開してください。
+* **貨物共通パック**: `build/JP_Historical_Goods.pak` ＋ `build/text/{ja,en}.historical_goods.tab`（全時代共通 25 貨物）
+* **古代パック（弥生〜平安）**: `build/JP_Historical_Ancient.pak` ＋ `build/text/{ja,en}.historical_ancient.tab`
+* **中世パック（鎌倉〜安土桃山）**: `build/JP_Historical_Feudal.pak` ＋ `build/text/{ja,en}.historical_feudal.tab`
+* **リリースアーカイブ導入**: GitHub Releases から各パック ZIP（`JP_Historical_Goods_<version>.zip`・`JP_Historical_Ancient_<version>.zip`・`JP_Historical_Feudal_<version>.zip`）をダウンロードした場合、同梱の `.pak` および `text/` フォルダを Simutrans の `addons/pak128/`（または `pak128.japan/`）直下へ展開してください（時代パックを使う際は必ず **`JP_Historical_Goods.pak`** も併せて導入してください）。
 
 ---
 

@@ -18,7 +18,7 @@ millet
 sake
 酒・濁酒
 raw_stone
-原石・玉石
+原石・石材
 stone_goods
 石器・玉類
 raw_meat
@@ -45,3 +45,15 @@ timber
 木材・檜材
 lacquerware
 漆器・蒔絵
+
+# Kamakura Period Additional Goods Japanese Translation
+tea
+茶・抹茶
+copper_ore
+銅鉱石
+copperware
+銅製品・鋳物
+vegetable_oil
+植物油脂・荏胡麻油
+fermented_seasoning
+発酵調味料（醤・味噌）

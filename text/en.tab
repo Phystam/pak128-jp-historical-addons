@@ -18,7 +18,7 @@ Millet
 sake
 Ancient Sake
 raw_stone
-Raw Stone & Jade
+Raw Stone
 stone_goods
 Stone Tools & Magatama
 raw_meat
@@ -45,3 +45,15 @@ timber
 Timber & Lumber
 lacquerware
 Lacquerware & Maki-e
+
+# Kamakura Period Additional Goods English Translation
+tea
+Tea & Matcha
+copper_ore
+Copper Ore
+copperware
+Copperware & Cast Bronze
+vegetable_oil
+Vegetable Oil (Egoma)
+fermented_seasoning
+Fermented Seasoning (Hishio & Miso)
