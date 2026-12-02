@@ -38,8 +38,9 @@ scratch/
 *.blend2
 *.blend@
 
-# Office temporary files
+# Office & Affinity lock/temporary files
 ~$*.xlsx
+*~lock~
 
 # OS generated files
 .DS_Store
