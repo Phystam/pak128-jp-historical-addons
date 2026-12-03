@@ -45,7 +45,8 @@ jobs:
           if (-not (Test-Path "build/text/en.historical_ancient.tab")) { throw "en.historical_ancient.tab not found" }
           $ancientPaks = (Get-ChildItem "build_staging/ancient/*.pak").Count
           $goodsPaks = (Get-ChildItem "build_staging/goods/*.pak").Count
-          Write-Host "Staging PAK count -> goods: $goodsPaks, ancient: $ancientPaks"
+          $feudalPaks = if (Test-Path "build_staging/feudal") { (Get-ChildItem "build_staging/feudal/*.pak").Count } else { 0 }
+          Write-Host "Staging PAK count -> goods: $goodsPaks, ancient: $ancientPaks, feudal: $feudalPaks"
           Get-ChildItem -Recurse build | Select-Object FullName, Length
 
       - name: Package release archives
@@ -97,7 +98,9 @@ jobs:
           }
 
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "files=$($releaseFiles -join "`n")" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "files<<EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          $releaseFiles | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Create GitHub Pre-release
         uses: softprops/action-gh-release@v3
