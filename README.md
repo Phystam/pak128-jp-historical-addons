@@ -203,7 +203,7 @@ ruby scripts/make.rb clean
 * **貨物共通パック**: `build/JP_Historical_Goods.pak` ＋ `build/text/{ja,en}.historical_goods.tab`（全時代共通 25 貨物）
 * **古代パック（弥生〜平安）**: `build/JP_Historical_Ancient.pak` ＋ `build/text/{ja,en}.historical_ancient.tab`
 * **中世パック（鎌倉〜安土桃山）**: `build/JP_Historical_Feudal.pak` ＋ `build/text/{ja,en}.historical_feudal.tab`
-* **リリースアーカイブ導入**: GitHub Releases から各パック ZIP（`JP_Historical_Goods_<version>.zip`・`JP_Historical_Ancient_<version>.zip`・`JP_Historical_Feudal_<version>.zip`）をダウンロードした場合、同梱の `.pak` および `text/` フォルダを Simutrans の `addons/pak128/`（または `pak128.japan/`）直下へ展開してください（時代パックを使う際は必ず **`JP_Historical_Goods.pak`** も併せて導入してください）。
+* **リリースアーカイブ導入**: GitHub Releases から `JP_Historical.zip` をダウンロードし、同梱の `JP_Historical_*.pak`（`Goods` / `Ancient` / `Feudal`）および `text/` フォルダ（`ja.*.tab` / `en.*.tab`）を Simutrans の `addons/pak128/`（または `pak128.japan/`）直下へそのまま展開してください。特定の時代のみ使用したい場合は不要な時代の `.pak` を削除できますが、時代パックを使う際は必ず **`JP_Historical_Goods.pak`** を残してください。
 
 ---
 
