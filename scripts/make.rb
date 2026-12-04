@@ -261,7 +261,36 @@ class Make
     dependencies.uniq
   end
 
+  def validate_unique_dat_objects
+    seen = Hash.new { |h, k| h[k] = [] }
+    CATEGORIES.each do |cat|
+      cat_dir = File.join(@base_dir, cat)
+      next unless Dir.exist?(cat_dir)
+
+      Dir.glob("#{cat_dir}/**/*.dat").sort.each do |dat_file|
+        content = File.read(dat_file, encoding: 'utf-8')
+        content.split(/^\s*---+\s*$/).each do |block|
+          next unless block =~ /^obj=(.+)$/
+          obj = $1.strip
+          rel_dat = dat_file.sub(@base_dir + '/', '')
+          block.scan(/^name=(.+)$/).map { |m| m[0].strip }.uniq.each do |nm|
+            seen["#{obj}:#{nm}"] << rel_dat
+          end
+        end
+      end
+    end
+
+    dups = seen.select { |_, files| files.size > 1 }
+    unless dups.empty?
+      details = dups.sort.map { |key, files| "  #{key} -> #{files.join(' | ')}" }.join("\n")
+      raise "Duplicate obj:name definitions found across .dat files:\n#{details}"
+    end
+  end
+
   def makeobj
+    puts "=== Step: Validating unique object names across .dat files ==="
+    validate_unique_dat_objects
+
     puts "=== Step: Compiling PAK files with makeobj -> build_staging/<pack> ==="
     makeobj_tool = Makeobj.new
 

@@ -16,6 +16,7 @@ Range=20
 distributionweight=5
 name=Yayoi_Suiden_Factory
 dims=1,1,4
+level=2
 needs_ground=1
 outputgood[0]=rice
 outputcapacity[0]=120

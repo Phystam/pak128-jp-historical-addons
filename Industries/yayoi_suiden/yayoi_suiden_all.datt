@@ -5,6 +5,7 @@ name=Yayoi_Suiden_Factory
 %include 'industry'
 name=Yayoi_Suiden_Factory
 dims=1,1,4
+level=2
 needs_ground=1
 outputgood[0]=rice
 outputcapacity[0]=120
@@ -309,12 +310,4 @@ Image[9]=yayoi_suiden_3.4.0
 Image[10]=yayoi_suiden_3.4.1
 Image[11]=yayoi_suiden_3.4.1
 Image[12]=yayoi_suiden_3.4.3
----
-
----
-
----
-
----
-
 ---
