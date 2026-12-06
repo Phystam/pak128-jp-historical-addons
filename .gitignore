@@ -25,6 +25,8 @@ ped_*_*.png
 # Exceptions: real sprite sheets & icons that would match slice patterns
 !*_icon.png
 !buildings/cur/*/*_s.png
+!buildings/city_buildings/*/*_2x1.png
+!buildings/city_buildings/*/*_2x2.png
 
 # 3. Contact sheets and preview renders
 *_preview*.png

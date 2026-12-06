@@ -1,0 +1,29 @@
+%require '../../buildings.datt'
+
+---
+name=Nanbokucho_07_Misedana_Gofuku
+%include 'building'
+clusters=1
+dims=1,1,4
+needs_ground=1
+BackImage[0][0][0][0][0][0]=nanbokucho_07_misedana_gofuku.0.0
+BackImage[0][0][0][0][0][1]=nanbokucho_07_misedana_gofuku.0.1
+BackImage[0][0][0][0][0][2]=nanbokucho_07_misedana_gofuku.0.2
+BackImage[0][0][0][0][0][3]=nanbokucho_07_misedana_gofuku.0.3
+BackImage[0][0][0][0][0][4]=nanbokucho_07_misedana_gofuku.0.4
+BackImage[1][0][0][0][0][0]=nanbokucho_07_misedana_gofuku.0.5
+BackImage[1][0][0][0][0][1]=nanbokucho_07_misedana_gofuku.0.6
+BackImage[1][0][0][0][0][2]=nanbokucho_07_misedana_gofuku.0.7
+BackImage[1][0][0][0][0][3]=nanbokucho_07_misedana_gofuku.0.8
+BackImage[1][0][0][0][0][4]=nanbokucho_07_misedana_gofuku.0.9
+BackImage[2][0][0][0][0][0]=nanbokucho_07_misedana_gofuku.0.10
+BackImage[2][0][0][0][0][1]=nanbokucho_07_misedana_gofuku.0.11
+BackImage[2][0][0][0][0][2]=nanbokucho_07_misedana_gofuku.0.12
+BackImage[2][0][0][0][0][3]=nanbokucho_07_misedana_gofuku.0.13
+BackImage[2][0][0][0][0][4]=nanbokucho_07_misedana_gofuku.0.14
+BackImage[3][0][0][0][0][0]=nanbokucho_07_misedana_gofuku.0.15
+BackImage[3][0][0][0][0][1]=nanbokucho_07_misedana_gofuku.0.16
+BackImage[3][0][0][0][0][2]=nanbokucho_07_misedana_gofuku.0.17
+BackImage[3][0][0][0][0][3]=nanbokucho_07_misedana_gofuku.0.18
+BackImage[3][0][0][0][0][4]=nanbokucho_07_misedana_gofuku.0.19
+---

@@ -198,6 +198,18 @@ class Make
       end
     end
 
+    if found_packs.empty? && exp.end_with?('.dat')
+      datt_file = exp.sub(/\.dat$/, '.datt')
+      if File.exist?(datt_file)
+        File.readlines(datt_file, encoding: 'utf-8').each do |line|
+          if line =~ /^name=(.+)$/
+            nm = $1.strip
+            found_packs << (excel_packs[nm] || 'ancient')
+          end
+        end
+      end
+    end
+
     if found_packs.size > 1
       raise "Mixed packs (#{found_packs.to_a.join(', ')}) inside single file: #{file}. Split files by pack."
     end
@@ -307,6 +319,17 @@ class Make
 
         base_name = File.basename(dat_file, '.dat')
         pak_file = File.join(pack_staging, "#{base_name}.pak")
+
+        has_obj = File.read(dat_file, encoding: 'utf-8') =~ /^obj=/
+        unless has_obj
+          if File.exist?(pak_file)
+            File.delete(pak_file)
+            puts "  removed stale ignored [#{pack}]: build_staging/#{pack}/#{base_name}.pak"
+          else
+            puts "  skipping empty/ignored [#{pack}]: #{dat_file.sub(@base_dir + '/', '')}"
+          end
+          next
+        end
 
         deps = collect_dat_dependencies(dat_file)
         pak_mtime = File.exist?(pak_file) ? File.mtime(pak_file) : Time.at(0)

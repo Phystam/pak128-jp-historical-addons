@@ -1,0 +1,79 @@
+%require '../pedestrians.datt'
+
+---
+name=Nanbokucho_Ped_Basara_Samurai
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.0.0,-26,-13
+image[w]=nanbokucho_pedestrians.0.1,26,-13
+image[sw]=nanbokucho_pedestrians.0.2,0,-13
+image[se]=nanbokucho_pedestrians.0.3,-26,0
+image[n]=nanbokucho_pedestrians.0.4,26,13
+image[e]=nanbokucho_pedestrians.0.5,-26,13
+image[ne]=nanbokucho_pedestrians.0.6,0,13
+image[nw]=nanbokucho_pedestrians.0.7,26,0
+---
+
+---
+name=Nanbokucho_Ped_Akuto_Warrior
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.1.0,-26,-13
+image[w]=nanbokucho_pedestrians.1.1,26,-13
+image[sw]=nanbokucho_pedestrians.1.2,0,-13
+image[se]=nanbokucho_pedestrians.1.3,-26,0
+image[n]=nanbokucho_pedestrians.1.4,26,13
+image[e]=nanbokucho_pedestrians.1.5,-26,13
+image[ne]=nanbokucho_pedestrians.1.6,0,13
+image[nw]=nanbokucho_pedestrians.1.7,26,0
+---
+
+---
+name=Nanbokucho_Ped_Kyo_Machishu
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.2.0,-26,-13
+image[w]=nanbokucho_pedestrians.2.1,26,-13
+image[sw]=nanbokucho_pedestrians.2.2,0,-13
+image[se]=nanbokucho_pedestrians.2.3,-26,0
+image[n]=nanbokucho_pedestrians.2.4,26,13
+image[e]=nanbokucho_pedestrians.2.5,-26,13
+image[ne]=nanbokucho_pedestrians.2.6,0,13
+image[nw]=nanbokucho_pedestrians.2.7,26,0
+---
+
+---
+name=Nanbokucho_Ped_Kyo_Townswoman
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.3.0,-26,-13
+image[w]=nanbokucho_pedestrians.3.1,26,-13
+image[sw]=nanbokucho_pedestrians.3.2,0,-13
+image[se]=nanbokucho_pedestrians.3.3,-26,0
+image[n]=nanbokucho_pedestrians.3.4,26,13
+image[e]=nanbokucho_pedestrians.3.5,-26,13
+image[ne]=nanbokucho_pedestrians.3.6,0,13
+image[nw]=nanbokucho_pedestrians.3.7,26,0
+---
+
+---
+name=Nanbokucho_Ped_Renga_Sarugaku
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.4.0,-26,-13
+image[w]=nanbokucho_pedestrians.4.1,26,-13
+image[sw]=nanbokucho_pedestrians.4.2,0,-13
+image[se]=nanbokucho_pedestrians.4.3,-26,0
+image[n]=nanbokucho_pedestrians.4.4,26,13
+image[e]=nanbokucho_pedestrians.4.5,-26,13
+image[ne]=nanbokucho_pedestrians.4.6,0,13
+image[nw]=nanbokucho_pedestrians.4.7,26,0
+---
+
+---
+name=Nanbokucho_Ped_Bashaku_Porter
+%include 'pedestrian'
+image[s]=nanbokucho_pedestrians.5.0,-26,-13
+image[w]=nanbokucho_pedestrians.5.1,26,-13
+image[sw]=nanbokucho_pedestrians.5.2,0,-13
+image[se]=nanbokucho_pedestrians.5.3,-26,0
+image[n]=nanbokucho_pedestrians.5.4,26,13
+image[e]=nanbokucho_pedestrians.5.5,-26,13
+image[ne]=nanbokucho_pedestrians.5.6,0,13
+image[nw]=nanbokucho_pedestrians.5.7,26,0
+---

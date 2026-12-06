@@ -1,0 +1,17 @@
+%require '../depots.datt'
+
+---
+name=Nanbokucho_Toimaru_Depot
+%include 'depot'
+dims=1,1,4
+icon=> nanbokucho_toimaru_depot_icon.0.0
+cursor=nanbokucho_toimaru_depot.0.0
+BackImage[0][0][0][0][0][0]=nanbokucho_toimaru_depot.0.0
+BackImage[0][0][0][0][0][1]=nanbokucho_toimaru_depot.0.1
+BackImage[1][0][0][0][0][0]=nanbokucho_toimaru_depot.0.2
+BackImage[1][0][0][0][0][1]=nanbokucho_toimaru_depot.0.3
+BackImage[2][0][0][0][0][0]=nanbokucho_toimaru_depot.1.0
+BackImage[2][0][0][0][0][1]=nanbokucho_toimaru_depot.1.1
+BackImage[3][0][0][0][0][0]=nanbokucho_toimaru_depot.1.2
+BackImage[3][0][0][0][0][1]=nanbokucho_toimaru_depot.1.3
+---
